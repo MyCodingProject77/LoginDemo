@@ -1,0 +1,27 @@
+
+
+
+    Dim conn As New SqlConnection("Server=localhost;Database=LoginDB;Integrated Security=True;")
+    Try
+        conn.Open()
+        Dim sql As String = "SELECT COUNT(*) FROM Users WHERE Username=@Username AND Password=@Password"
+        Dim cmd As New SqlCommand(sql, conn)
+        cmd.Parameters.AddWithValue("@Username", txtUsername.Text)
+        cmd.Parameters.AddWithValue("@Password", txtPassword.Text)
+
+        Dim count As Integer = Convert.ToInt32(cmd.ExecuteScalar())
+
+        If count > 0 Then
+            MessageBox.Show("Login Successful", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Me.Hide()
+            Dim Main As New Main()
+            Main.Show()
+        Else
+            MessageBox.Show("Invalid Username or Password", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End If
+    Catch ex As Exception
+        MessageBox.Show("Error: " & ex.Message)
+    Finally
+        conn.Close()
+    End Try
+End Sub
